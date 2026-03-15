@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>子どもの「困った」をどう直す？実は“直す”より大事なことがあります</title>
+  <style>
+    :root {
+      --bg: #fffaf7;
+      --card: #ffffff;
+      --text: #2f2a26;
+      --muted: #7a6f67;
+      --accent: #e88f7a;
+      --accent-soft: #fff0eb;
+      --line: #f0dfd8;
+      --heading: #5b4339;
+      --shadow: 0 12px 32px rgba(91, 67, 57, 0.08);
+      --cta-dark: rgba(91, 67, 57, 0.92);
+      --cta-blue: #5dc8f0;
+      --cta-blue-d: #35afd9;
+      --cta-pink: #ef8fb0;
+      --cta-pink-d: #df6e96;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #fff7f3 0%, #fffaf7 24%, #fffdfc 100%);
+      color: var(--text);
+      line-height: 1.95;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 0 16px 110px;
+    }
+
+    .hero {
+      padding: 32px 0 18px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+      padding: 26px 20px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(232,143,122,0.18), rgba(232,143,122,0));
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #ffd7ca;
+      border-radius: 999px;
+      padding: 7px 12px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.4;
+      color: var(--heading);
+      letter-spacing: 0.01em;
+    }
+
+    .lead {
+      margin: 16px 0 0;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .quick-note {
+      margin-top: 18px;
+      padding: 14px 15px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 0.95rem;
+      color: #6d5d55;
+    }
+
+    .toc {
+      margin: 18px 0 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px 18px 12px;
+      box-shadow: 0 8px 24px rgba(91, 67, 57, 0.04);
+    }
+
+    .toc h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--heading);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.2em;
+      color: var(--muted);
+    }
+
+    .toc li {
+      margin: 0 0 8px;
+      padding-left: 4px;
+    }
+
+    .section {
+      margin: 0 0 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 24px 18px;
+      box-shadow: 0 10px 30px rgba(91, 67, 57, 0.04);
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      color: var(--heading);
+    }
+
+    .section p {
+      margin: 0 0 14px;
+      font-size: 1rem;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .point,
+    .quote,
+    .mini-box {
+      border-radius: 20px;
+      padding: 15px 16px;
+      margin: 16px 0;
+    }
+
+    .point {
+      background: #fff9f6;
+      border: 1px solid #f5ddd4;
+    }
+
+    .quote {
+      background: linear-gradient(180deg, #fff4ef 0%, #fffaf8 100%);
+      border-left: 4px solid var(--accent);
+    }
+
+    .mini-box {
+      background: #fcfcfc;
+      border: 1px dashed #e4d2cb;
+      color: #5d514b;
+    }
+
+    .list {
+      margin: 14px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      position: relative;
+      padding-left: 1.5em;
+      margin: 0 0 10px;
+    }
+
+    .list li::before {
+      content: "•";
+      position: absolute;
+      left: 0.35em;
+      top: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .same-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .same-card {
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .same-card strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .same-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+
+    .closing {
+      margin-top: 26px;
+      background: linear-gradient(180deg, #fff2ec 0%, #fffaf7 100%);
+      border: 1px solid #f4d8ce;
+      border-radius: 28px;
+      padding: 26px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .closing h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      line-height: 1.6;
+      color: var(--heading);
+    }
+
+    .closing p {
+      margin: 0 0 14px;
+    }
+
+    .closing p:last-child {
+      margin-bottom: 0;
+    }
+
+    .trial-section {
+      margin-top: 24px;
+      background: linear-gradient(180deg, #fff8f4 0%, #ffffff 100%);
+      border: 1px solid #f2d8ce;
+      border-radius: 28px;
+      padding: 26px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .trial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #ffd7ca;
+      border-radius: 999px;
+      padding: 7px 12px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .trial-section h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      line-height: 1.6;
+      color: var(--heading);
+    }
+
+    .trial-section p {
+      margin: 0 0 14px;
+    }
+
+    .trial-box {
+      margin-top: 16px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 16px;
+    }
+
+    .trial-box-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+
+    .trial-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .trial-btn {
+      display: block;
+      width: 100%;
+      border-radius: 18px;
+      padding: 15px 14px;
+      text-align: center;
+      color: #fff;
+      font-weight: 800;
+      line-height: 1.7;
+      box-shadow: 0 10px 22px rgba(91, 67, 57, 0.12);
+    }
+
+    .trial-btn.younger {
+      background: linear-gradient(180deg, var(--cta-blue), var(--cta-blue-d));
+    }
+
+    .trial-btn.older {
+      background: linear-gradient(180deg, var(--cta-pink), var(--cta-pink-d));
+    }
+
+    .trial-note {
+      margin-top: 12px;
+      text-align: center;
+      color: #8c7d75;
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+
+    .sticky-read {
+      position: sticky;
+      bottom: 14px;
+      z-index: 30;
+      margin-top: 12px;
+    }
+
+    .sticky-read a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 54px;
+      border-radius: 999px;
+      background: rgba(91, 67, 57, 0.92);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      box-shadow: 0 10px 24px rgba(47, 42, 38, 0.18);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      color: #96877f;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 520px) {
+      .wrap {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .hero {
+        padding-top: 18px;
+      }
+
+      .hero-card,
+      .section,
+      .closing,
+      .toc,
+      .trial-section {
+        border-radius: 22px;
+      }
+
+      .same-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="top">
+    <header class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">子育てコラム</div>
+        <h1>子どもの「困った」をどう直す？<br>実は“直す”より大事なことがあります</h1>
+        <p class="lead">人見知り、落ち着きがない、泣きやすい、言うことを聞かない。そんな姿を見るたびに「どうしたら直せるんだろう」と悩んでしまうママへ。今日は、少し違う見方をお届けします。</p>
+        <div class="quick-note">子どもの“困った”の奥には、これから伸びていく力の種が隠れていることがあります。</div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="目次">
+      <h2>先に全体を見たい方へ</h2>
+      <ol>
+        <li><a href="#s1">子どもの問題は「矯正」で解決しない</a></li>
+        <li><a href="#s2">伸びる子に共通する「気づく耳」</a></li>
+        <li><a href="#s3">「違うと思う」と言える勇気</a></li>
+        <li><a href="#s4">挑戦の土台は「安心」</a></li>
+        <li><a href="#s5">驚かせたい気持ちは創造性の始まり</a></li>
+        <li><a href="#s6">感受性が強い子は「共振する力」がある</a></li>
+        <li><a href="#s7">表現力は赤ちゃんの頃から育っている</a></li>
+        <li><a href="#s8">反抗は成長のプロセス</a></li>
+        <li><a href="#s9">子育てのゴールとは</a></li>
+      </ol>
+    </nav>
+
+    <section class="section" id="s1">
+      <div class="section-number">01</div>
+      <h2>まず最初に知っておいてほしいこと<br>子どもの問題は「矯正」で解決しない</h2>
+      <p>子育てをしていると、こんな悩みが出てきます。</p>
+      <ul class="list">
+        <li>人見知り</li>
+        <li>落ち着きがない</li>
+        <li>感情が激しい</li>
+        <li>集中しない</li>
+        <li>言うことを聞かない</li>
+        <li>泣きやすい</li>
+        <li>間違いを怖がる</li>
+      </ul>
+      <p>多くのママはここで考えます。</p>
+      <div class="quote">「どうしたら直せるだろう？」</div>
+      <p>でも、子どもの成長を見るときに本当に大事なのは、直すことではなく、<strong>その行動が何を意味しているかを見ること</strong>です。</p>
+      <div class="point">
+        困った行動の中には、その子の<strong>強みの種</strong>が隠れていることが少なくありません。
+      </div>
+      <p>表面だけを見ると「困った子」に見える行動も、見方を変えると、その子らしさや才能の入り口かもしれません。</p>
+    </section>
+
+    <section class="section" id="s2">
+      <div class="section-number">02</div>
+      <h2>音楽でも人生でも一番大事な力<br>「耳」がある子は伸びる</h2>
+      <p>音楽が上手になる子には、ある共通点があります。</p>
+      <div class="quote">自分の出している音が、合っているか違うか分かる耳。</div>
+      <p>譜読みが早いとか、手が速いとか、それ以前に大切なのは<strong>違いに気づけること</strong>です。</p>
+      <ul class="list">
+        <li>リズムがズレた</li>
+        <li>音が違う</li>
+        <li>何か変だ</li>
+      </ul>
+      <p>こうした小さな違和感に気づける子は、必ず伸びます。なぜなら、<strong>自分で修正できるから</strong>です。</p>
+      <div class="mini-box">
+        反対に、自分が間違っているかどうか分からないと、練習しても改善しにくく、先生に言われるまで止まり、成長のスピードも落ちてしまいます。
+      </div>
+      <p>そして何より、楽しくなくなります。</p>
+      <p>だから子どもにとって本当に大事なのは、「正しく弾くこと」ではなく、<strong>違いに気づく力</strong>なのです。</p>
+    </section>
+
+    <section class="section" id="s3">
+      <div class="section-number">03</div>
+      <h2>勇気がある子は伸びる<br>「違うと思う」と言える力</h2>
+      <p>子どもにとって「違うかも」と思うことは、実はとても勇気がいることです。</p>
+      <p>人は本能的に、<strong>同じ＝安心</strong>を感じやすいからです。</p>
+      <ul class="list">
+        <li>間違えるかもしれない</li>
+        <li>恥ずかしい</li>
+        <li>怒られるかもしれない</li>
+      </ul>
+      <p>そんな気持ちを越えて「これ違うんじゃない？」と言える子は、チャレンジする子です。そして、チャレンジする子は必ず成長します。</p>
+      <div class="point">
+        子どもが意見を言ったときは、正解かどうかより先に、<strong>勇気を出したこと</strong>を受け止めてあげてください。
+      </div>
+    </section>
+
+    <section class="section" id="s4">
+      <div class="section-number">04</div>
+      <h2>子どもが挑戦できる条件<br>安心が満タンになっているか</h2>
+      <p>子どもの世界には、こんな2つがあります。</p>
+      <div class="same-grid">
+        <div class="same-card">
+          <strong>セイム（同じ）</strong>
+          <span>安心・安全・慣れている世界</span>
+        </div>
+        <div class="same-card">
+          <strong>ノンセイム（違う）</strong>
+          <span>未知・不安・挑戦の世界</span>
+        </div>
+      </div>
+      <p>子どもは、安心が満タンになってはじめて挑戦できます。</p>
+      <p>だから、人見知りや消極的な様子は、能力の問題ではなく、<strong>安心がまだ足りていないだけ</strong>という場合が多いのです。</p>
+      <div class="mini-box">
+        安心がたまると、子どもは自然に面白いことを考えたり、人を驚かせたり、新しいことを始めたりします。
+      </div>
+    </section>
+
+    <section class="section" id="s5">
+      <div class="section-number">05</div>
+      <h2>子どもは人を驚かせるのが好き<br>これは創造性の始まり</h2>
+      <p>子どもは、先生を驚かせること、ママを驚かせることが大好きです。</p>
+      <p>実はこれは、ただのいたずらではなく、<strong>創造力のスタート</strong>です。</p>
+      <ul class="list">
+        <li>隠れて驚かす</li>
+        <li>突然歌い出す</li>
+        <li>いたずらを考える</li>
+      </ul>
+      <p>これらは全部、<strong>人の反応を想像する力</strong>です。</p>
+      <p>この力は、コミュニケーション、表現、創造の土台になります。</p>
+      <div class="point">
+        だから、こういう行動はすぐに叱る前に、一度だけでも「面白いね」と受け止めてみてください。
+      </div>
+    </section>
+
+    <section class="section" id="s6">
+      <div class="section-number">06</div>
+      <h2>感受性が強い子は弱い子？<br>実は「共振する力」</h2>
+      <p>他の子が怒られているのを見て、自分も泣いてしまう子がいます。</p>
+      <p>これは弱さではなく、<strong>共振する力</strong>かもしれません。</p>
+      <p>電気の世界には「トランス」という装置があります。隣でエネルギーが動くと、触れていないのに、同じようなエネルギーが発生します。</p>
+      <p>それと同じように、人の感情に同調する子は、<strong>感情アンテナが高い</strong>のです。</p>
+      <ul class="list">
+        <li>共感</li>
+        <li>思いやり</li>
+        <li>空気を読む力</li>
+      </ul>
+      <p>こうした力につながる大切な資質です。</p>
+      <div class="mini-box">
+        ただし、使い方を知らないと疲れてしまうこともあります。だから必要なのは、弱点として消すことではなく、<strong>扱い方を教えること</strong>です。
+      </div>
+    </section>
+
+    <section class="section" id="s7">
+      <div class="section-number">07</div>
+      <h2>表現力は音楽より前に育つ<br>赤ちゃんの頃から</h2>
+      <p>表現力は、音楽を習ってから急に生まれるものではありません。</p>
+      <p>赤ちゃんは、すでに音で意味を理解しています。</p>
+      <ul class="list">
+        <li>鍵の音 → パパが帰ってきた</li>
+        <li>水の音 → ママが台所にいる</li>
+        <li>ドアの音 → 誰か来た</li>
+      </ul>
+      <p>音には、意味と感情がついています。</p>
+      <div class="quote">つまり、子どもはもともと「音から表情を読む力」を持っています。</div>
+      <p>だから表現力とは、新しく作るものというより、<strong>もともとあるものを育てていくこと</strong>なのです。</p>
+    </section>
+
+    <section class="section" id="s8">
+      <div class="section-number">08</div>
+      <h2>子どもの反抗は悪いこと？<br>実は必要なエネルギー</h2>
+      <p>子どもが意見を言ったり、反発したり、ぶつかったりすると、親としては心配になります。</p>
+      <p>でもそれは、単なる困った行動ではなく、<strong>成長のプロセス</strong>かもしれません。</p>
+      <p>人は、生まれたときから「自分で生きようとするエネルギー」を持っていて、それはどこかで外に出していく必要があります。</p>
+      <ul class="list">
+        <li>幼児期に出る子もいる</li>
+        <li>思春期に強く出る子もいる</li>
+        <li>大人になってから爆発することもある</li>
+      </ul>
+      <p>ずっと我慢し続けると、後になって大きな苦しさになることもあります。</p>
+      <div class="point">
+        だから子どもの反抗は、ただ押さえ込むよりも、「この子は今、自分の力を育てている途中なんだ」と見ることが大切です。
+      </div>
+    </section>
+
+    <section class="section" id="s9">
+      <div class="section-number">09</div>
+      <h2>子育てのゴール<br>子どもが自分の人生の舵を取れること</h2>
+      <p>最終的に大切なのは、勉強でも、音楽でも、スポーツでもありません。</p>
+      <div class="quote">一番大事なのは、自分の人生の舵を自分で取れること。</div>
+      <p>そのために必要なのが、こんな力です。</p>
+      <ul class="list">
+        <li>挑戦する力</li>
+        <li>表現する力</li>
+        <li>感じる力</li>
+        <li>考える力</li>
+      </ul>
+      <p>音楽は、それらを育てるための、とても良い道具の一つです。</p>
+    </section>
+
+    <section class="closing">
+      <h2>最後に</h2>
+      <p>子どもの「困った」は、直す対象ではなく、<strong>才能の入り口</strong>かもしれません。</p>
+      <p>もし今、子育てで悩んでいるなら、一度こう考えてみてください。</p>
+      <div class="quote">「この子の強みはどこにあるんだろう？」</div>
+      <p>そう考え始めた瞬間から、子育ては少し楽になります。</p>
+      <p>そして子どもは、もっと伸びていきます。</p>
+    </section>
+
+    <section class="trial-section" id="trial">
+      <div class="trial-badge">無料体験レッスンのご案内</div>
+      <h2>「この子の力を、もっと伸ばしてあげたい」<br>そう感じた方へ</h2>
+      <p>この記事でお伝えしたように、子どもの中には、まだ見えていない力の種がたくさんあります。</p>
+      <p>音楽教室は、ただ上手に弾くためだけの場所ではありません。<strong>感じる力、気づく力、表現する力</strong>を、楽しみながら育てていく場所でもあります。</p>
+
+      <div class="trial-box">
+        <div class="trial-box-title">お子さまの年齢に合わせて、無料体験レッスンをご覧いただけます。</div>
+        <p>「うちの子に合うかな？」という段階でも大丈夫です。まずは、今のお子さまに合った入り口をのぞいてみてください。</p>
+
+        <div class="trial-links">
+          <a
+            href="https://kens-pro.github.io/primary3/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="trial-btn younger"
+          >
+            年少さんのヤマハ音楽教室<br>無料体験レッスン詳細はこちら！
+          </a>
+
+          <a
+            href="https://kens-pro.github.io/primary45/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="trial-btn older"
+          >
+            年中・年長さんのヤマハ音楽教室<br>無料体験レッスン詳細はこちら！
+          </a>
+        </div>
+
+        <div class="trial-note">
+          ※無料体験レッスンの内容はリンク先ページでご確認ください。
+        </div>
+      </div>
+    </section>
+
+    <div class="sticky-read">
+      <a href="#trial">無料体験レッスンのご案内を見る</a>
+    </div>
+
+    <p class="footer-note">スマホで読みやすいよう、やさしい余白と短い段落で設計したブログ型HTMLです。</p>
+  </main>
+</body>
+</html>
